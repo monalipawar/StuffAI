@@ -54,25 +54,6 @@ NOTE_NO_LIVE_DATA = (" You cannot look up live information. For current events, 
 
 st.set_page_config(page_title="Orbit AI", page_icon="🪐", layout="centered")
 
-# ---------------------------------------------------------------- client
-def get_api_key():
-    try:
-        key = st.secrets.get("GEMINI_API_KEY")
-    except Exception:
-        key = None
-    return key or os.environ.get("GEMINI_API_KEY")
-
-
-@st.cache_resource
-def get_client(key):
-    from google import genai
-    return genai.Client(api_key=key)
-
-
-API_KEY = get_api_key()
-client = get_client(API_KEY) if API_KEY else None
-if client:
-    from google.genai import types
 
 # ---------------------------------------------------------------- state
 ss = st.session_state
