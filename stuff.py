@@ -81,6 +81,17 @@ SPEEDS = {  # characters per update, seconds between updates
 
 # Every theme has the same keys. Light/dark Claude and Gemini looks plus a neon one.
 THEMES = {
+    # The hybrids: Claude's warm neutrals and orange + Gemini's blue-violet-coral gradient (g1..g3)
+    "Orbit Dark": dict(scheme="dark", bg="#201f1d", panel="#2a2927", text="#f3f1ea", muted="#a9a69b",
+                       accent="#e08462", accent2="#b48cf0", accent3="#6ea0ff", g1="#6ea0ff", g2="#b48cf0", g3="#f08a6a",
+                       surface="#2e2d2a", strong="#3b3935", border="rgba(243,241,234,.12)", side="#191817",
+                       hover="rgba(255,255,255,.07)", active="rgba(224,132,98,.18)", shadow="rgba(0,0,0,.4)",
+                       inbox="#2e2d2a", user="#34322e"),
+    "Orbit Light": dict(scheme="light", bg="#faf9f5", panel="#ffffff", text="#2b2a25", muted="#74736c",
+                        accent="#d97757", accent2="#a06cd5", accent3="#4f8cff", g1="#4f8cff", g2="#a06cd5", g3="#e8795c",
+                        surface="#f0eee6", strong="#e6e3d8", border="rgba(31,30,29,.12)", side="#f3f1ea",
+                        hover="rgba(31,30,29,.06)", active="rgba(217,119,87,.14)", shadow="rgba(31,30,29,.10)",
+                        inbox="#f0eee6", user="#ebe8dd"),
     "Claude Light": dict(scheme="light", bg="#faf9f5", panel="#ffffff", text="#2b2a25", muted="#73726c",
                          accent="#c6613f", accent2="#d97757", accent3="#e58e6e", surface="#f0eee6", strong="#e8e5d9",
                          border="rgba(31,30,29,.14)", side="#f5f4ed", hover="rgba(31,30,29,.06)",
@@ -102,15 +113,15 @@ THEMES = {
                       border="rgba(140,160,255,.20)", side="#0b1022", hover="rgba(255,255,255,.07)",
                       active="rgba(139,92,255,.22)", shadow="rgba(0,0,0,.4)", inbox="#10162c", user="#161d3a"),
 }
-DEFAULT_THEME = "Gemini Dark"
+DEFAULT_THEME = "Orbit Dark"
 
-SUGGESTION_POOL = [
-    "Explain black holes like I'm 10", "Give me 3 dinner ideas using chicken",
-    "Help me write a polite follow-up email", "What's a fun fact about space?",
-    "Quiz me on world capitals", "Help me plan a 3-day trip to Tokyo",
-    "Explain how the internet works", "Write a short bedtime story about a robot",
-    "Teach me 5 useful Spanish phrases", "How do I start learning to code?",
-    "Give me a 20-minute home workout", "Suggest a name for my new puppy",
+SUGGESTION_POOL = [  # (icon, prompt) shown as cards on the welcome screen
+    ("🌌", "Explain black holes like I'm 10"), ("🍗", "Give me 3 dinner ideas using chicken"),
+    ("✉️", "Help me write a polite follow-up email"), ("🚀", "What's a fun fact about space?"),
+    ("🌍", "Quiz me on world capitals"), ("🗼", "Help me plan a 3-day trip to Tokyo"),
+    ("🌐", "Explain how the internet works"), ("🤖", "Write a short bedtime story about a robot"),
+    ("🇪🇸", "Teach me 5 useful Spanish phrases"), ("💻", "How do I start learning to code?"),
+    ("💪", "Give me a 20-minute home workout"), ("🐶", "Suggest a name for my new puppy"),
 ]
 GREETING = "Hi! How can I help you today?"
 GREETING_MSG = {"role": "assistant", "content": GREETING}
@@ -221,11 +232,11 @@ html { scroll-behavior: smooth; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; animation: pulse 2.4s ease-in-out infinite; }
 .dot.off { background: #fbbf24; }
 .welcome { margin: 3.5rem 0 1.6rem 0; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
-.welcome .spark { font-size: 1.7rem; background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+.welcome .spark { font-size: 1.7rem; background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: .6rem; }
 .welcome h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; margin: 0; padding: 0;
-  font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.015em; line-height: 1.15;
-  background: linear-gradient(100deg, var(--accent), var(--accent2) 55%, var(--accent3));
+  font-size: clamp(2.3rem, 7vw, 3.5rem); letter-spacing: -.02em; line-height: 1.12;
+  background: linear-gradient(100deg, var(--g1), var(--g2) 55%, var(--g3));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .welcome p { color: var(--muted); font-size: 1.35rem; margin: .25rem 0 0 0; font-family: 'Source Serif 4', Georgia, serif; }
 
@@ -235,17 +246,29 @@ html { scroll-behavior: smooth; }
 [data-testid="stChatMessage"] strong, [data-testid="stChatMessage"] em,
 [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 { color: var(--text) !important; }
 [data-testid="stChatMessage"] p { line-height: 1.7; }
-[data-testid="stChatMessage"] > div:first-child { background: transparent !important; border: 0 !important; }
-[data-testid="stChatMessage"]:has(.user-msg) { background: var(--user); border-radius: 20px; padding: .7rem 1.05rem; }
+/* Assistant avatar: Gemini's gradient sparkle instead of an emoji tile */
+[data-testid="stChatMessage"] > div:first-child { background: transparent !important; border: 0 !important;
+  position: relative; width: 2rem; min-width: 2rem; }
+[data-testid="stChatMessage"] > div:first-child > * { visibility: hidden; }
+[data-testid="stChatMessage"] > div:first-child::before { content: "✦"; position: absolute; inset: 0; text-align: center;
+  font-size: 1.4rem; line-height: 2rem; background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Your messages: a soft bubble on the right */
+[data-testid="stChatMessage"]:has(.user-msg) { background: var(--user); border-radius: 22px 22px 6px 22px;
+  padding: .7rem 1.1rem; width: fit-content; max-width: 85%; margin-left: auto; }
+[data-testid="stChatMessage"]:has(.user-msg):has([data-testid="stTextArea"]) { width: 100%; max-width: 100%; }
 [data-testid="stChatMessage"]:has(.user-msg) > div:first-child { display: none; }
 [data-testid="stElementContainer"]:has(.user-msg) { display: none; }
 [data-testid="stChatMessage"] code { color: var(--accent); background: var(--surface); border-radius: 6px; }
 [data-testid="stCode"], [data-testid="stCode"] pre, [data-testid="stCode"] code { background: var(--surface) !important; color: var(--text) !important; }
 
 /* "Thinking" shimmer while waiting for the first words */
-.thinking { font-weight: 500; background: linear-gradient(90deg, var(--muted) 20%, var(--accent) 50%, var(--muted) 80%);
-  background-size: 250% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: shimmer 1.8s linear infinite; }
+.thinking { display: inline-flex; align-items: center; gap: .55rem; font-weight: 500; }
+.thinking .spin { display: inline-block; font-size: 1.25rem; line-height: 1; animation: spin 1.8s linear infinite;
+  background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3)); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; }
+.thinking .txt { background: linear-gradient(90deg, var(--muted) 20%, var(--text) 50%, var(--muted) 80%); background-size: 250% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 1.8s linear infinite; }
 .attach-tag, .fallback-note { display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem; padding: .15rem .7rem;
   border-radius: 999px; font-size: .75rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
 
@@ -262,22 +285,25 @@ html { scroll-behavior: smooth; }
 [data-testid="stFormSubmitButton"] button { background: var(--accent) !important; color: #fff !important; border: 0 !important; }
 
 /* Suggestion cards on the welcome screen */
-[class*="st-key-sugg"] button { text-align: left; justify-content: flex-start; min-height: 4.2rem; padding: .9rem 1.1rem;
-  background: var(--surface) !important; border: 0; border-radius: 18px; font-weight: 400; }
-[class*="st-key-sugg"] button:hover { background: var(--strong) !important; }
+[class*="st-key-sugg"] button { text-align: left; justify-content: flex-start; align-items: flex-start; min-height: 6rem;
+  padding: 1rem 1.2rem; background: var(--surface) !important; border: 0; border-radius: 20px; font-weight: 400; line-height: 1.4; }
+[class*="st-key-sugg"] button:hover { background: var(--strong) !important; transform: translateY(-1px); }
 
 /* Message toolbar (copy / listen / regenerate / rate / edit) */
 [class*="st-key-regen_"] button, [class*="st-key-editbtn_"] button, [class*="st-key-save_edit_"] button,
 [class*="st-key-cancel_edit_"] button, [class*="st-key-rate_"] button, [data-testid="stChatMessage"] [data-testid="stPopover"] button {
-  padding: .25rem .65rem; font-size: .82rem; border-radius: 12px; min-height: 0; border-color: transparent; opacity: .75; }
+  padding: .3rem .45rem; font-size: 1rem; border-radius: 999px; min-height: 0; border-color: transparent; opacity: .7; }
 [class*="st-key-regen_"] button:hover, [class*="st-key-editbtn_"] button:hover, [class*="st-key-rate_"] button:hover,
 [data-testid="stChatMessage"] [data-testid="stPopover"] button:hover { opacity: 1; }
 
 /* Message box: a rounded pill with a soft shadow */
 [data-testid="stBottom"], [data-testid="stBottom"] > div { background: transparent !important; }
-[data-testid="stChatInput"] { background: var(--inbox); border: 1px solid var(--border); border-radius: 28px;
-  box-shadow: 0 4px 24px var(--shadow); transition: box-shadow .25s ease, border-color .25s ease; }
-[data-testid="stChatInput"]:focus-within { border-color: var(--accent); box-shadow: 0 4px 28px var(--shadow), 0 0 0 1px var(--accent); }
+[data-testid="stBottom"]::after { content: "Orbit can make mistakes. Check important info."; display: block; text-align: center;
+  font-size: .72rem; color: var(--muted); padding: .45rem 0 .7rem 0; }
+[data-testid="stChatInput"] { background: var(--inbox); border: 1px solid transparent; border-radius: 32px;
+  box-shadow: 0 2px 22px var(--shadow); transition: box-shadow .25s ease, border-color .25s ease; }
+[data-testid="stChatInput"]:focus-within { border-color: rgba(var(--accent-rgb), .55);
+  box-shadow: 0 2px 26px var(--shadow), 0 0 0 3px rgba(var(--accent-rgb), .15); }
 [data-testid="stChatInput"], [data-testid="stChatInput"] > div { background: var(--inbox) !important; }
 [data-testid="stChatInput"] textarea { color: var(--text) !important; background: transparent !important; caret-color: var(--accent); }
 [data-testid="stChatInput"] textarea::placeholder { color: var(--muted) !important; opacity: 1; }
@@ -286,17 +312,19 @@ html { scroll-behavior: smooth; }
 /* Sidebar: flat, quiet, left-aligned */
 [data-testid="stSidebar"] { background: var(--side) !important; border-right: 1px solid var(--border); }
 .side-title { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 1.35rem; margin-bottom: .6rem; }
-.side-title .logo { background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+.side-title .logo { background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .chats-label { font-size: .78rem; color: var(--muted); margin: 1.1rem 0 .3rem .2rem; }
 .pinned-label { color: var(--muted); font-size: .72rem; margin: .5rem 0 .2rem .1rem; }
 [data-testid="stSidebar"] .stButton > button, [data-testid="stSidebar"] .stDownloadButton > button,
-[data-testid="stSidebar"] [data-testid="stPopover"] button { border: 0 !important; border-radius: 10px; padding: .5rem .7rem;
+[data-testid="stSidebar"] [data-testid="stPopover"] button { border: 0 !important; border-radius: 999px; padding: .5rem 1rem;
   font-weight: 400; justify-content: flex-start; text-align: left; }
 [data-testid="stSidebar"] button > div, [data-testid="stSidebar"] button [data-testid="stMarkdownContainer"] {
   justify-content: flex-start !important; text-align: left !important; width: 100%; }
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] { background: var(--active) !important; border: 0 !important; }
-[data-testid="stSidebar"] .st-key-new_chat button { color: var(--accent) !important; font-weight: 500; }
+[data-testid="stSidebar"] .st-key-new_chat button { background: var(--surface) !important; color: var(--text) !important;
+  font-weight: 500; padding: .65rem 1.1rem; margin-bottom: .2rem; }
+[data-testid="stSidebar"] .st-key-new_chat button:hover { background: var(--strong) !important; }
 [class*="st-key-chat_"] button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-testid="stSidebar"] [class*="st-key-pin_"] button, [data-testid="stSidebar"] [class*="st-key-del_"] button {
   opacity: .35; padding: .5rem 0; min-width: 0; }
@@ -330,6 +358,7 @@ html { scroll-behavior: smooth; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { to { background-position: -250% center; } }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Phone layout */
 @media (max-width: 640px) {
@@ -353,6 +382,8 @@ html { scroll-behavior: smooth; }
 def full_css(name):
     t = dict(THEMES[name])
     scheme = t.pop("scheme")
+    for g, base in (("g1", "accent"), ("g2", "accent2"), ("g3", "accent3")):
+        t.setdefault(g, t[base])  # gradient colors default to the accents
     rgb = ", ".join(str(int(t["accent"][i:i + 2], 16)) for i in (1, 3, 5))
     colors = "".join(f"--{k}:{v};" for k, v in t.items()) + f"--accent-rgb:{rgb};"
     return f"<style>:root{{color-scheme:{scheme};{colors}}}</style>" + CSS
@@ -372,17 +403,20 @@ def get_api_key():
 
 
 api_key = get_api_key()
+sdk_missing = False
+client = None
 if api_key:
-    from google import genai
-    from google.genai import types
+    try:
+        from google import genai
+        from google.genai import types
 
-    @st.cache_resource
-    def get_client(key):
-        return genai.Client(api_key=key)  # created once, reused for every message
+        @st.cache_resource
+        def get_client(key):
+            return genai.Client(api_key=key)  # created once, reused for every message
 
-    client = get_client(api_key)
-else:
-    client = None
+        client = get_client(api_key)
+    except ImportError:  # the package isn't installed: run offline instead of crashing
+        sdk_missing = True
 
 # ==========================================================================
 # Settings that are remembered in this browser (cookies)
@@ -645,7 +679,7 @@ if chat["persona"] not in personas():  # e.g. a personality you removed
 chat_busy = any(m.get("pending") for m in messages)  # a reply is being written in THIS chat
 
 # Read the input first: the chat gets its title from the first message before the sidebar is drawn.
-typed = st.chat_input("Message Orbit", accept_file=bool(client), file_type=FILE_TYPES, disabled=chat_busy)
+typed = st.chat_input("Ask Orbit anything", accept_file=bool(client), file_type=FILE_TYPES, disabled=chat_busy)
 prompt, upload = None, None
 if typed:
     text = (getattr(typed, "text", typed) or "").strip()
@@ -667,7 +701,7 @@ if prompt and chat["title"] == DEFAULT_TITLE:
 
 with st.sidebar:
     st.markdown('<div class="side-title"><span class="logo">✦</span> Orbit</div>', unsafe_allow_html=True)
-    if st.button("✨ New chat", key="new_chat"):
+    if st.button("✏️ New chat", key="new_chat"):
         if len(messages) > 1:  # don't pile up empty chats
             new_chat()
         st.rerun()
@@ -871,7 +905,11 @@ else:
     status_html = '<span class="dot off"></span>Offline mode · rule-based bot'
 st.markdown(f'<div class="topbar"><span class="pill">{status_html}</span></div>', unsafe_allow_html=True)
 
-if client is None:
+if sdk_missing:
+    st.warning("The `google-genai` package isn't installed, so this is running the simple rule-based bot. "
+               "Add a `requirements.txt` file next to this app containing the lines `streamlit` and "
+               "`google-genai`, then reboot the app.")
+elif client is None:
     st.warning("No API key found, so this is running the simple rule-based bot. "
                "Set GEMINI_API_KEY (environment variable or Streamlit secrets) to enable the AI.")
 
@@ -930,29 +968,30 @@ def speak_widget(text):
 
 
 def toolbar(i):
-    """Copy / Listen / Regenerate / 👍 👎 under replies, Edit under your last message."""
+    """Icon row under replies (👍 👎 🔁 📋 🔊), and ✏️ under your last message. Hover for names."""
     msg = messages[i]
     last_user = max((j for j, m in enumerate(messages) if m["role"] == "user"), default=None)
     if msg["role"] == "assistant" and i > 0:
         is_last = i == len(messages) - 1
-        bar = st.columns([1.4] + ([1.5, 1.9] if is_last else []) + [.8, .8, 1.2 if is_last else 4], gap="small")
-        with bar[0].popover("📋 Copy"):
-            st.code(msg["content"], language=None, wrap_lines=True)
-        if is_last:
-            with bar[1].popover("🔊 Listen"):
-                speak_widget(msg["content"])
-            if bar[2].button("🔁 Regenerate", key=f"regen_{cid}_{i}"):
-                user_msg = messages[i - 1]
-                truncate_to(i - 1)
-                st.session_state.queued = {"text": user_msg["content"], "file": user_msg.get("file")}
-                st.rerun()
-        for kind, label, col in (("up", "👍", bar[-3]), ("down", "👎", bar[-2])):
-            if col.button(label + (" ✓" if msg.get("rating") == kind else ""), key=f"rate_{kind}_{cid}_{i}"):
+        n = 5 if is_last else 3
+        bar = st.columns([1] * n + [8 - n], gap="small")
+        for k, (kind, label, tip) in enumerate((("up", "👍", "Good response"), ("down", "👎", "Bad response"))):
+            if bar[k].button(label + (" ✓" if msg.get("rating") == kind else ""), key=f"rate_{kind}_{cid}_{i}", help=tip):
                 msg["rating"] = None if msg.get("rating") == kind else kind
                 st.rerun()
+        if is_last and bar[2].button("🔁", key=f"regen_{cid}_{i}", help="Regenerate"):
+            user_msg = messages[i - 1]
+            truncate_to(i - 1)
+            st.session_state.queued = {"text": user_msg["content"], "file": user_msg.get("file")}
+            st.rerun()
+        with bar[3 if is_last else 2].popover("📋", help="Copy"):
+            st.code(msg["content"], language=None, wrap_lines=True)
+        if is_last:
+            with bar[4].popover("🔊", help="Read aloud"):
+                speak_widget(msg["content"])
     elif msg["role"] == "user" and i == last_user:
-        bar = st.columns([1.5, 4.5], gap="small")
-        if bar[0].button("✏️ Edit", key=f"editbtn_{cid}_{i}"):
+        bar = st.columns([1, 9], gap="small")
+        if bar[0].button("✏️", key=f"editbtn_{cid}_{i}", help="Edit message"):
             chat["editing"] = True
             st.rerun()
 
@@ -982,7 +1021,8 @@ def live_message(msg, key):
     if msg["content"]:
         st.markdown(msg["content"] + " ▌")
     else:
-        st.markdown('<span class="thinking">Thinking…</span>', unsafe_allow_html=True)
+        st.markdown('<span class="thinking"><span class="spin">✦</span><span class="txt">Thinking…</span></span>',
+                    unsafe_allow_html=True)
     if st.button("⏹ Stop", key=f"stop_{key}"):
         msg["cancel"] = True
 
@@ -1005,8 +1045,9 @@ for i, msg in enumerate(messages):
 # Starter cards, shown only before the conversation begins.
 if len(messages) == 1 and not prompt:
     cols = st.columns(2)
-    for i, text in enumerate(chat.get("tips") or SUGGESTION_POOL[:4]):
-        if cols[i % 2].button(text, key=f"sugg{i}"):
+    for i, tip in enumerate(chat.get("tips") or SUGGESTION_POOL[:4]):
+        tip_icon, text = tip if isinstance(tip, (tuple, list)) else ("✨", tip)
+        if cols[i % 2].button(f"{tip_icon}  {text}", key=f"sugg{i}"):
             st.session_state.queued = {"text": text, "file": None}
             st.rerun()
 
