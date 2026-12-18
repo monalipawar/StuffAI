@@ -1,13 +1,5 @@
 """Orbit AI: a Streamlit chat app powered by the Gemini API.
 
-Setup
------
-    pip install streamlit google-genai
-    export GEMINI_API_KEY="your-key"        (or add it to .streamlit/secrets.toml)
-    streamlit run orbit_ai.py
-
-On Streamlit Cloud: Settings -> Secrets:
-    GEMINI_API_KEY = "..."
 
 Chats live in your browser session only (nothing is saved on the server).
 Use "Export chat" or "Backup" to keep them.
