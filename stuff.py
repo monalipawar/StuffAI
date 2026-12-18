@@ -80,7 +80,7 @@ PERSONAS = {
     },
 }
 
-}
+
 DEFAULT_PERSONA = "Helpful Assistant"
 
 NO_LIVE_DATA_NOTE = (
