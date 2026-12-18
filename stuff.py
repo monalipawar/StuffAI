@@ -58,12 +58,28 @@ MAX_FILE_BYTES = 10 * 1024 * 1024
 DEFAULT_TITLE = "New chat"
 
 PERSONAS = {
-    "Helpful Assistant": {"icon": "🪐", "prompt": "You are a helpful, friendly, and concise assistant."},
-    "Creative Writer": {"icon": "🖋️", "prompt": "You are an imaginative creative writing assistant. Favor vivid, original language."},
-    "Code Helper": {"icon": "👩‍💻", "prompt": "You are a precise coding assistant. Give clear, correct code with brief explanations."},
-    "Study Buddy": {"icon": "📖", "prompt": "You are a patient tutor. Explain concepts step by step with simple examples."},
-    "Cubing Master": {"icon": "", "prompt": "what have 10 World records and you can give anyone clear and helpful advice". Show algorithms with correct recognition."},
+    "Helpful Assistant": {
+        "icon": "🪐",
+        "prompt": "You are a helpful, friendly, and concise assistant.",
+    },
+    "Creative Writer": {
+        "icon": "🖋️",
+        "prompt": "You are an imaginative creative writing assistant. Favor vivid, original language.",
+    },
+    "Code Helper": {
+        "icon": "👩‍💻",
+        "prompt": "You are a precise coding assistant. Give clear, correct code with brief explanations.",
+    },
+    "Study Buddy": {
+        "icon": "📖",
+        "prompt": "You are a patient tutor. Explain concepts step by step with simple examples.",
+    },
+    "Cubing Master": {
+        "icon": "🧊",
+        "prompt": "You are a speedcubing master with 10 world records. Give clear, helpful advice and show algorithms with proper recognition.",
+    },
 }
+
 }
 DEFAULT_PERSONA = "Helpful Assistant"
 
